@@ -1,8 +1,12 @@
+from turtle import title
+
 from django.shortcuts import render
 
+from allblogs.models import Blogs
+
 def home_view(request):
-	context = {
-		"title":"Welcome to my blog",
-		"description":"This is my personal blog where I share my thoughts and ideas."
-	}
-	return render(request, "index.html", context)
+	
+	blogs = Blogs.objects.all()
+	return render(request, "allblogs/index.html", {
+		"blog":blogs
+	})
